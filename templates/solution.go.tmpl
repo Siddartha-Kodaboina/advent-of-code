@@ -1,0 +1,78 @@
+// Advent of Code YEAR - Day DAY
+package main
+
+import (
+	"flag"
+	"fmt"
+	"os"
+	"strings"
+
+	"aoc/pkg/aoc/parse"
+	"aoc/pkg/utils"
+	// Uncomment as needed:
+	// "aoc/pkg/aoc/grid"
+	// "aoc/pkg/aoc/graph"
+	// "aoc/pkg/aoc/aocmath"
+	// "aoc/pkg/aoc/ds"
+	// "aoc/pkg/aoc/helpers"
+)
+
+func main() {
+	partFlag := flag.Int("part", 0, "Part to run (1 or 2, 0 for both)")
+	exampleFlag := flag.Bool("example", false, "Use example.txt instead of input.txt")
+	flag.Parse()
+
+	// Read input
+	inputFile := "input.txt"
+	if *exampleFlag {
+		inputFile = "example.txt"
+	}
+
+	input := utils.ReadFile(inputFile)
+
+	// Run parts
+	if *partFlag == 0 || *partFlag == 1 {
+		timer := utils.StartTimer()
+		result := Part1(input)
+		fmt.Printf("Part 1: %v (%s)\n", result, timer.Elapsed())
+		saveAnswer(1, result)
+	}
+
+	if *partFlag == 0 || *partFlag == 2 {
+		timer := utils.StartTimer()
+		result := Part2(input)
+		fmt.Printf("Part 2: %v (%s)\n", result, timer.Elapsed())
+		saveAnswer(2, result)
+	}
+}
+
+func saveAnswer(part int, answer any) {
+	f, err := os.Create(fmt.Sprintf(".last_answer_%d", part))
+	if err == nil {
+		fmt.Fprintf(f, "%v", answer)
+		f.Close()
+	}
+}
+
+// Part1 solves part 1 of the puzzle.
+func Part1(input string) any {
+	lines := parse.Lines(input)
+	utils.Debug("Input has %d lines", len(lines))
+
+	// TODO: Implement Part 1
+	_ = lines
+	_ = strings.TrimSpace // silence unused import
+
+	return nil
+}
+
+// Part2 solves part 2 of the puzzle.
+func Part2(input string) any {
+	lines := parse.Lines(input)
+	utils.Debug("Input has %d lines", len(lines))
+
+	// TODO: Implement Part 2
+	_ = lines
+
+	return nil
+}

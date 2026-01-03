@@ -1,0 +1,24 @@
+# Environment
+.env
+
+# Binaries
+/aoc
+*.exe
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test outputs
+*.out
+coverage.html
+
+# Build artifacts
+/bin/
+/dist/
